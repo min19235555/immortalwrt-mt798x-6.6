@@ -768,6 +768,7 @@ setup_model()
 	*nokia,ea0326gmp* |\
 	nradio,wt9103 |\
  	Airpi* |\
+	cpe,fzs |\
 	cpe,ykm |\
 	*7981*)
 		MT7981_whnat $num_of_wifi $usbnet
