@@ -784,6 +784,21 @@ define Device/cpe_fzs
 endef
 TARGET_DEVICES += cpe_fzs
 
+define Device/cpe_cp200
+  DEVICE_VENDOR := CPE
+  DEVICE_MODEL := CP200 (X55) 5G CPE
+  DEVICE_DTS := mt7981-cp200
+  DEVICE_DTS_DIR := ../dts
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  IMAGE_SIZE := 43008k
+  IMAGES := sysupgrade.bin
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+  DEVICE_PACKAGES := kmod-mt_wifi mtwifi-cfg luci-app-mtwifi-cfg kmod-usb3 \
+	qmodem qmodem_monitor luci-app-qmodem luci-app-qmodem-sms luci-app-qmodem-ttl
+endef
+TARGET_DEVICES += cpe_cp200
+
 define Device/cpe_ykm
   DEVICE_VENDOR := CPE
   DEVICE_MODEL := YKM 5G CPE

@@ -75,6 +75,7 @@ platform_do_upgrade() {
 	xiaomi,redmi-router-ax6000-ubootmod|\
 	xiaomi,mi-router-ax3000t-ubootmod|\
     xiaomi,mi-router-wr30u-ubootmod|\
+	cpe,cp200|\
 	cpe,fzs|\
 	h3c,magic-nx30-pro|\
 	jcg,q30-pro|\

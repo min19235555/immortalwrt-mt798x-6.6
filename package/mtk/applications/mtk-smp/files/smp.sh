@@ -768,6 +768,7 @@ setup_model()
 	*nokia,ea0326gmp* |\
 	nradio,wt9103 |\
  	Airpi* |\
+	cpe,cp200 |\
 	cpe,fzs |\
 	cpe,ykm |\
 	*7981*)
