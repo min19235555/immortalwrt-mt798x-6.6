@@ -104,6 +104,9 @@ mediatek_setup_interfaces()
 	comfast,cf-e393ax)
 		ucidef_set_interfaces_lan_wan "lan1" eth1
 		;;
+	cpe,fzs)
+		ucidef_set_interfaces_lan_wan "lan1 lan2" wan
+		;;
 	cpe,ykm)
 		ucidef_set_interfaces_lan_wan "lan1 lan2 lan3" wan
 		;;
