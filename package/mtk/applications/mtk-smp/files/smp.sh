@@ -767,8 +767,10 @@ setup_model()
 	konka,komi-a31 |\
 	*nokia,ea0326gmp* |\
 	nradio,wt9103 |\
-	cpe,ykm |\
  	Airpi* |\
+	cpe,cp200 |\
+	cpe,fzs |\
+	cpe,ykm |\
 	*7981*)
 		MT7981_whnat $num_of_wifi $usbnet
 		;;

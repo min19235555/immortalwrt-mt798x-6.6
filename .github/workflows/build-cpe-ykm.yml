@@ -3,7 +3,7 @@ name: Build CPE YKM firmware
 on:
   push:
     branches:
-      - trae/agent-qejzFE
+      - openwrt-24.10-6.6
   workflow_dispatch:
 
 concurrency:
