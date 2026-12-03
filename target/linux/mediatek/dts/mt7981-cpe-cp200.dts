@@ -131,7 +131,7 @@
 		compatible = "mediatek,eth-mac";
 		reg = <0>;
 		phy-mode = "2500base-x";
-		nvmem-cells = <&macaddr_factory_2a>;
+		nvmem-cells = <&macaddr_factory_4 0>;
 		nvmem-cell-names = "mac-address";
 
 		fixed-link {
@@ -147,7 +147,7 @@
 		reg = <1>;
 		phy-mode = "gmii";
 		phy-handle = <&int_gbe_phy>;
-		nvmem-cells = <&macaddr_factory_24>;
+		nvmem-cells = <&macaddr_factory_4 1>;
 		nvmem-cell-names = "mac-address";
 	};
 };
@@ -244,12 +244,10 @@
 					#address-cells = <1>;
 					#size-cells = <1>;
 
-					macaddr_factory_24: macaddr@24 {
-						reg = <0x24 0x6>;
-					};
-
-					macaddr_factory_2a: macaddr@2a {
-						reg = <0x2a 0x6>;
+					macaddr_factory_4: macaddr@4 {
+						compatible = "mac-base";
+						reg = <0x4 0x6>;
+						#nvmem-cell-cells = <1>;
 					};
 				};
 			};

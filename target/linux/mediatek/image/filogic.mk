@@ -787,7 +787,7 @@ TARGET_DEVICES += cpe_fzs
 define Device/cpe_cp200
   DEVICE_VENDOR := CPE
   DEVICE_MODEL := CP200 (X55) 5G CPE
-  DEVICE_DTS := mt7981-cp200
+  DEVICE_DTS := mt7981-cpe-cp200
   DEVICE_DTS_DIR := ../dts
   BLOCKSIZE := 128k
   PAGESIZE := 2048

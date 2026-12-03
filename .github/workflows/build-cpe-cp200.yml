@@ -48,7 +48,7 @@ jobs:
 
       - name: Configure
         run: |
-          cp defconfig/mt7981-cp200.config .config
+          cp defconfig/mt7981-cpe-cp200.config .config
           make defconfig
           grep -E 'DEVICE_cpe_cp200|PACKAGE_qmodem=|PACKAGE_ndisc6=' .config
 
