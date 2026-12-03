@@ -1,0 +1,706 @@
+
+===== BASE =====
+Thu May 21 16:25:19 CST 2026
+ 16:25:19 up 39 min,  load average: 0.09, 0.11, 0.11
+DISTRIB_ID='OpenWrt'
+DISTRIB_RELEASE='21.02-SNAPSHOT'
+DISTRIB_REVISION='r0-86351b4f'
+DISTRIB_TARGET='mediatek/mt7981'
+DISTRIB_ARCH='aarch64_cortex-a53'
+DISTRIB_DESCRIPTION='OpenWrt 21.02-SNAPSHOT r0-86351b4f'
+DISTRIB_TAINTS='no-all busybox'
+Linux version 5.4.246 (jenkins@wubantu-PowerEdge-R750xs) (gcc version 8.4.0 (OpenWrt GCC 8.4.0 r0-86351b4f)) #0 SMP Wed May 20 06:06:54 2026
+---
+DEVICE_MANUFACTURER='OpenWrt'
+DEVICE_MANUFACTURER_URL='https://openwrt.org/'
+DEVICE_PRODUCT='Generic'
+DEVICE_REVISION='v0'
+CP200
+20260521154450
+
+===== USB /sys/bus/usb/devices =====
+--- /sys/bus/usb/devices/1-0:1.0
+--- /sys/bus/usb/devices/2-0:1.0
+--- /sys/bus/usb/devices/2-1
+2c7c
+0455
+Quectel
+5G Module
+ 3.20
+5000
+896mA
+--- /sys/bus/usb/devices/2-1:1.0
+--- /sys/bus/usb/devices/2-1:1.14
+--- /sys/bus/usb/devices/2-1:1.15
+--- /sys/bus/usb/devices/2-1:1.2
+--- /sys/bus/usb/devices/2-1:1.6
+--- /sys/bus/usb/devices/2-1:1.7
+--- /sys/bus/usb/devices/usb1
+1d6b
+0002
+Linux 5.4.246 xhci-hcd
+xHCI Host Controller
+ 2.00
+480
+0mA
+--- /sys/bus/usb/devices/usb2
+1d6b
+0003
+Linux 5.4.246 xhci-hcd
+xHCI Host Controller
+ 3.10
+10000
+0mA
+
+===== USB dmesg =====
+[  914.077076] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0_1: link becomes ready
+[ 1028.597809] net wwan0: link_state 0x1 -> 0x0
+[ 1028.631824] extif_put_dev(wwan0)
+[ 1028.650260] extif_put_dev(wwan0_1)
+[ 1032.025452] net wwan0: link_state 0x0 -> 0x1
+[ 1032.027955] extif_set_dev(wwan0)
+[ 1032.027994] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0: link becomes ready
+[ 1032.030822] extif_set_dev(wwan0_1)
+[ 1033.053059] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0_1: link becomes ready
+[ 1047.409252] net wwan0: link_state 0x1 -> 0x0
+[ 1047.429080] extif_put_dev(wwan0)
+[ 1047.449786] extif_put_dev(wwan0_1)
+[ 1050.902576] net wwan0: link_state 0x0 -> 0x1
+[ 1050.907570] extif_set_dev(wwan0)
+[ 1050.907608] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0: link becomes ready
+[ 1050.915401] extif_set_dev(wwan0_1)
+[ 1051.312366] net wwan0: link_state 0x1 -> 0x0
+[ 1051.314462] extif_put_dev(wwan0)
+[ 1051.328394] extif_put_dev(wwan0_1)
+[ 1054.003988] net wwan0: link_state 0x0 -> 0x1
+[ 1054.006398] extif_set_dev(wwan0)
+[ 1054.006433] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0: link becomes ready
+[ 1054.009125] extif_set_dev(wwan0_1)
+[ 1055.037115] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0_1: link becomes ready
+[ 1092.486325] net wwan0: link_state 0x1 -> 0x0
+[ 1092.513082] extif_put_dev(wwan0)
+[ 1092.530723] extif_put_dev(wwan0_1)
+[ 1095.977900] net wwan0: link_state 0x0 -> 0x1
+[ 1095.980391] extif_set_dev(wwan0)
+[ 1095.980430] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0: link becomes ready
+[ 1095.983193] extif_set_dev(wwan0_1)
+[ 1096.989064] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0_1: link becomes ready
+[ 1102.755582] net wwan0: link_state 0x1 -> 0x0
+[ 1102.767944] extif_put_dev(wwan0)
+[ 1102.788545] extif_put_dev(wwan0_1)
+[ 1106.503257] net wwan0: link_state 0x0 -> 0x1
+[ 1106.505862] extif_set_dev(wwan0)
+[ 1106.505900] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0: link becomes ready
+[ 1106.508564] extif_set_dev(wwan0_1)
+[ 1107.517066] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0_1: link becomes ready
+[ 1150.839627] net wwan0: link_state 0x1 -> 0x0
+[ 1150.865376] extif_put_dev(wwan0)
+[ 1150.891341] extif_put_dev(wwan0_1)
+[ 1154.267802] net wwan0: link_state 0x0 -> 0x1
+[ 1154.270406] extif_set_dev(wwan0)
+[ 1154.270445] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0: link becomes ready
+[ 1154.273183] extif_set_dev(wwan0_1)
+[ 1155.293067] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0_1: link becomes ready
+[ 1211.785340] net wwan0: link_state 0x1 -> 0x0
+[ 1211.820864] extif_put_dev(wwan0)
+[ 1211.846380] extif_put_dev(wwan0_1)
+[ 1219.371821] net wwan0: link_state 0x0 -> 0x1
+[ 1219.374413] extif_set_dev(wwan0)
+[ 1219.374453] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0: link becomes ready
+[ 1219.377303] extif_set_dev(wwan0_1)
+[ 1220.381065] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0_1: link becomes ready
+[ 1317.519701] net wwan0: link_state 0x1 -> 0x0
+[ 1317.550824] extif_put_dev(wwan0)
+[ 1317.568344] extif_put_dev(wwan0_1)
+[ 1321.298920] net wwan0: link_state 0x0 -> 0x1
+[ 1321.301602] extif_set_dev(wwan0)
+[ 1321.301637] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0: link becomes ready
+[ 1321.304310] extif_set_dev(wwan0_1)
+[ 1322.333066] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0_1: link becomes ready
+[ 1328.460940] net wwan0: link_state 0x1 -> 0x0
+[ 1328.480102] extif_put_dev(wwan0)
+[ 1328.502199] extif_put_dev(wwan0_1)
+[ 1331.984593] net wwan0: link_state 0x0 -> 0x1
+[ 1331.987142] extif_set_dev(wwan0)
+[ 1331.987181] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0: link becomes ready
+[ 1331.989964] extif_set_dev(wwan0_1)
+[ 1332.989071] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0_1: link becomes ready
+[ 1337.194719] net wwan0: link_state 0x1 -> 0x0
+[ 1337.213847] extif_put_dev(wwan0)
+[ 1337.232763] extif_put_dev(wwan0_1)
+[ 1340.686297] net wwan0: link_state 0x0 -> 0x1
+[ 1340.688785] extif_set_dev(wwan0)
+[ 1340.688822] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0: link becomes ready
+[ 1340.691620] extif_set_dev(wwan0_1)
+[ 1341.693064] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0_1: link becomes ready
+[ 1414.903860] net wwan0: link_state 0x1 -> 0x0
+[ 1414.932308] extif_put_dev(wwan0)
+[ 1414.949947] extif_put_dev(wwan0_1)
+[ 1418.587276] net wwan0: link_state 0x0 -> 0x1
+[ 1418.589957] extif_set_dev(wwan0)
+[ 1418.589996] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0: link becomes ready
+[ 1418.592703] extif_set_dev(wwan0_1)
+[ 1419.613064] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0_1: link becomes ready
+[ 1555.925951] net wwan0: link_state 0x1 -> 0x0
+[ 1555.958171] extif_put_dev(wwan0)
+[ 1555.977224] extif_put_dev(wwan0_1)
+[ 1559.577205] net wwan0: link_state 0x0 -> 0x1
+[ 1559.579717] extif_set_dev(wwan0)
+[ 1559.579756] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0: link becomes ready
+[ 1559.582541] extif_set_dev(wwan0_1)
+[ 1560.605067] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0_1: link becomes ready
+[ 1634.786500] net wwan0: link_state 0x1 -> 0x0
+[ 1634.825654] extif_put_dev(wwan0)
+[ 1634.840110] extif_put_dev(wwan0_1)
+[ 1638.565926] net wwan0: link_state 0x0 -> 0x1
+[ 1638.568452] extif_set_dev(wwan0)
+[ 1638.568491] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0: link becomes ready
+[ 1638.571267] extif_set_dev(wwan0_1)
+[ 1639.581066] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0_1: link becomes ready
+[ 1641.760737] net wwan0: link_state 0x1 -> 0x0
+[ 1641.773966] extif_put_dev(wwan0)
+[ 1641.794765] extif_put_dev(wwan0_1)
+[ 1645.412730] net wwan0: link_state 0x0 -> 0x1
+[ 1645.415371] extif_set_dev(wwan0)
+[ 1645.415407] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0: link becomes ready
+[ 1645.418228] extif_set_dev(wwan0_1)
+[ 1646.429073] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0_1: link becomes ready
+[ 1653.565566] net wwan0: link_state 0x1 -> 0x0
+[ 1653.589002] extif_put_dev(wwan0)
+[ 1653.603463] extif_put_dev(wwan0_1)
+[ 1657.121410] net wwan0: link_state 0x0 -> 0x1
+[ 1657.123900] extif_set_dev(wwan0)
+[ 1657.123939] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0: link becomes ready
+[ 1657.126735] extif_set_dev(wwan0_1)
+[ 1658.141072] IPv6: ADDRCONF(NETDEV_CHANGE): wwan0_1: link becomes ready
+
+===== TTY devices =====
+ls: /dev/ttyACM*: No such file or directory
+crw-rw----    1 root     dialout     4,  64 Jan  1  1970 /dev/ttyS0
+crw-rw----    1 root     dialout     4,  65 Jan  1  1970 /dev/ttyS1
+crw-rw----    1 root     dialout     4,  66 Jan  1  1970 /dev/ttyS2
+crw-rw----    1 root     dialout   188,   0 May 21 15:46 /dev/ttyUSB0
+crw-rw----    1 root     dialout   188,   1 May 21 15:46 /dev/ttyUSB1
+crw-rw----    1 root     dialout   188,   2 May 21 16:25 /dev/ttyUSB2
+---
+/dev/ttyUSB2
+
+===== NET links addresses =====
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+eth0             UP             00:09:80:00:22:a0 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+eth1             DOWN           0e:47:e1:30:af:e4 <BROADCAST,MULTICAST> 
+gre0@NONE        DOWN           0.0.0.0 <NOARP> 
+gretap0@NONE     DOWN           00:00:00:00:00:00 <BROADCAST,MULTICAST> 
+erspan0@NONE     DOWN           00:00:00:00:00:00 <BROADCAST,MULTICAST> 
+teql0            DOWN           <NOARP> 
+ra0              UNKNOWN        00:09:80:00:22:a4 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+br-lan           UP             00:09:80:00:22:a0 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+rax0             UNKNOWN        00:09:80:00:22:aa <BROADCAST,MULTICAST,UP,LOWER_UP> 
+apcli0           DOWN           06:09:80:00:22:a4 <BROADCAST,MULTICAST> 
+apclix0          DOWN           0a:09:80:00:22:a4 <BROADCAST,MULTICAST> 
+wwan0            UP             9a:20:ee:4f:65:76 <NOARP,UP,LOWER_UP> 
+wwan0_1          UP             9a:20:ee:4f:65:76 <NOARP,UP,LOWER_UP> 
+---
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             
+eth1             DOWN           
+gre0@NONE        DOWN           
+gretap0@NONE     DOWN           
+erspan0@NONE     DOWN           
+teql0            DOWN           
+ra0              UNKNOWN        
+br-lan           UP             192.168.5.1/24 dd53:bd6c:b36::1/60 fe80::209:80ff:fe00:22a0/64 
+rax0             UNKNOWN        
+apcli0           DOWN           
+apclix0          DOWN           
+wwan0            UP             fe80::9820:eeff:fe4f:6576/64 
+wwan0_1          UP             10.133.82.22/32 fe80::9820:eeff:fe4f:6576/64 
+---
+default via 10.133.82.22 dev wwan0_1 proto static src 10.133.82.22 
+192.168.5.0/24 dev br-lan proto kernel scope link src 192.168.5.1 
+---
+--- apcli0
+06:09:80:00:22:a4
+1
+1500
+down
+--- apclix0
+0a:09:80:00:22:a4
+1
+1500
+down
+--- br-lan
+00:09:80:00:22:a0
+1
+1500
+up
+--- erspan0
+00:00:00:00:00:00
+1
+1450
+down
+--- eth0
+00:09:80:00:22:a0
+1
+1500
+up
+../../../15100000.ethernet
+DRIVER=mtk_soc_eth
+OF_NAME=ethernet
+OF_FULLNAME=/ethernet@15100000
+OF_COMPATIBLE_0=mediatek,mt7981-eth
+OF_COMPATIBLE_N=1
+MODALIAS=of:NethernetT(null)Cmediatek,mt7981-eth
+--- eth1
+0e:47:e1:30:af:e4
+1
+1500
+down
+../../../15100000.ethernet
+DRIVER=mtk_soc_eth
+OF_NAME=ethernet
+OF_FULLNAME=/ethernet@15100000
+OF_COMPATIBLE_0=mediatek,mt7981-eth
+OF_COMPATIBLE_N=1
+MODALIAS=of:NethernetT(null)Cmediatek,mt7981-eth
+--- gre0
+00:00:00:00
+778
+1476
+down
+--- gretap0
+00:00:00:00:00:00
+1
+1462
+down
+--- lo
+00:00:00:00:00:00
+772
+65536
+unknown
+--- ra0
+00:09:80:00:22:a4
+1
+1500
+unknown
+--- rax0
+00:09:80:00:22:aa
+1
+1500
+unknown
+--- teql0
+
+65535
+1500
+down
+--- wwan0
+9a:20:ee:4f:65:76
+1
+1500
+up
+../../../2-1:1.2
+DEVTYPE=usb_interface
+DRIVER=qmi_wwan_q
+PRODUCT=2c7c/455/414
+TYPE=239/2/1
+INTERFACE=255/255/80
+MODALIAS=usb:v2C7Cp0455d0414dcEFdsc02dp01icFFiscFFip50in02
+--- wwan0_1
+9a:20:ee:4f:65:76
+1
+1500
+up
+../../../wwan0
+DEVTYPE=wwan
+INTERFACE=wwan0
+IFINDEX=13
+
+===== BR-LAN members =====
+lrwxrwxrwx    1 root     root             0 May 21 15:46 apcli0 -> ../../apcli0/brport
+lrwxrwxrwx    1 root     root             0 May 21 15:46 apclix0 -> ../../apclix0/brport
+lrwxrwxrwx    1 root     root             0 May 21 15:46 eth0 -> ../../../../platform/15100000.ethernet/net/eth0/brport
+lrwxrwxrwx    1 root     root             0 May 21 15:46 ra0 -> ../../ra0/brport
+lrwxrwxrwx    1 root     root             0 May 21 15:46 rax0 -> ../../rax0/brport
+---
+bridge name	bridge id		STP enabled	interfaces
+br-lan		7fff.0009800022a0	no		eth0
+							apclix0
+							apcli0
+							rax0
+							ra0
+---
+
+config interface 'loopback'
+	option device 'lo'
+	option proto 'static'
+	option ipaddr '127.0.0.1'
+	option netmask '255.0.0.0'
+
+config globals 'globals'
+	option ula_prefix 'dd53:bd6c:0b36::/48'
+
+config device
+	option name 'eth0'
+	option macaddr '00:09:80:00:22:A0'
+
+config device
+	option name 'br-lan'
+	option type 'bridge'
+	list ports 'eth0'
+
+config interface 'lan'
+	option device 'br-lan'
+	option proto 'static'
+	option ipaddr '192.168.1.1'
+	option netmask '255.255.255.0'
+	option ip6assign '60'
+
+config interface 'wan'
+	option proto 'dhcp'
+	option device 'eth1'
+
+config interface 'wan6'
+	option proto 'dhcpv6'
+	option device 'eth1'
+
+config switch
+	option name 'switch0'
+	option reset '1'
+	option enable_vlan '1'
+
+config switch_vlan
+	option device 'switch0'
+	option vlan '1'
+	option ports '0 1 2 3 6'
+
+===== DSA/switch/MDIO =====
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio-bus:00 -> ../../../devices/platform/15100000.ethernet/mdio_bus/mdio-bus/mdio-bus:00
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:05 -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:05
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:06 -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:06
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:07 -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:07
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:08 -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:08
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:09 -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:09
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:0a -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:0a
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:0b -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:0b
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:0c -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:0c
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:0d -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:0d
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:0e -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:0e
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:0f -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:0f
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:10 -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:10
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:11 -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:11
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:12 -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:12
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:13 -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:13
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:14 -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:14
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:15 -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:15
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:16 -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:16
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:17 -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:17
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:18 -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:18
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:19 -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:19
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:1a -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:1a
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:1b -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:1b
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:1c -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:1c
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:1d -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:1d
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:1e -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:1e
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 mdio@gsw:1f -> ../../../devices/platform/gsw@0/mdio_bus/mdio@gsw/mdio@gsw:1f
+---
+[    0.044395] phy phy-usb-phy@11e10000.1: type_sw - reg 0x218, index 0
+[    0.105412] MediaTek MT7981 PHY mdio-bus:00: TX-VCM SW cal result: 0x2
+[    0.106660] mtk_soc_eth 15100000.ethernet eth0: mediatek frame engine at 0xffffffc011b80000, irq 75
+[    0.106969] mtk_soc_eth 15100000.ethernet eth1: mediatek frame engine at 0xffffffc011b80000, irq 75
+[    0.107568] phy phy-usb-phy@11e10000.0: try to get sw efuse
+[    0.107579] phy phy-usb-phy@11e10000.1: try to get sw efuse
+[    0.107582] phy phy-usb-phy@11e10000.1: try to get sw efuse+
+[    0.107608] phy phy-usb-phy@11e10000.1: u3 efuse - intr 29, rx_imp 10, tx_imp f
+[    0.107652] phy_efuse_set set efuse, tx_imp f, rx_imp 10 intr 29
+[    0.701086] mt753x gsw@0: LAN/WAN VLAN setting=llllw
+[    0.701360] mt753x gsw@0: Switch is MediaTek MT7531AE rev 1
+[    0.705560] mt753x gsw@0: HWSTRAP=0xff XTAL=25MHz
+[    2.345617] mt753x gsw@0: >>>>>>>>>>>>>>>>>>>>>>>>>>>>> START CALIBRATION:
+[    2.346731] mt753x gsw@0: -------- gephy-calbration (port:0) --------
+[    3.157182] mt753x gsw@0: -------- gephy-calbration (port:1) --------
+[    4.009219] mt753x gsw@0: -------- gephy-calbration (port:2) --------
+[    4.696791] mt753x gsw@0: -------- gephy-calbration (port:3) --------
+[    5.348161] mt753x gsw@0: -------- gephy-calbration (port:4) --------
+[    6.869500] Get Index(0-TOP_MISC_BASE) phy_addr(0x11d10000) vir_addr=(0xffffffc010d0f000) size=(0x1000)
+[    6.869505] Get Index(1-TOPRGU_BASE) phy_addr(0x1001c000) vir_addr=(0xffffffc010d11000) size=(0x1000)
+[    6.869510] Get Index(2-GPIO_BASE) phy_addr(0x11d00000) vir_addr=(0xffffffc010d1d000) size=(0x1000)
+[    6.869514] Get Index(3-IOCFG_TR_BASE) phy_addr(0x11f00000) vir_addr=(0xffffffc010d25000) size=(0x1000)
+[    6.869518] Get Index(4-IOCFG_TL_BASE) phy_addr(0x11f10000) vir_addr=(0xffffffc010d27000) size=(0x1000)
+[    6.869523] Get Index(5-INFRACFG_AO_BASE) phy_addr(0x10003000) vir_addr=(0xffffffc010d29000) size=(0x1000)
+[    6.869527] Get Index(6-CONN_INFRA_CFG_BASE) phy_addr(0x18001000) vir_addr=(0xffffffc010d2b000) size=(0x1000)
+[    6.869531] Get Index(7-CONN_INFRA_SYSRAM_BASE) phy_addr(0x18050000) vir_addr=(0xffffffc010d2d000) size=(0x1000)
+[    6.869535] Get Index(8-CONN_INFRA_CLKGEN_ON_TOP_BASE) phy_addr(0x18009000) vir_addr=(0xffffffc010d2f000) size=(0x1000)
+[    6.869539] Get Index(9-CONN_HOST_CSR_TOP_BASE) phy_addr(0x18060000) vir_addr=(0xffffffc010d31000) size=(0x1000)
+[    6.869544] Get Index(10-CONN_INFRA_BUS_CR_BASE) phy_addr(0x1800e000) vir_addr=(0xffffffc010d33000) size=(0x1000)
+[    6.869548] Get Index(11-CONN_INFRA_RGU_BASE) phy_addr(0x18000000) vir_addr=(0xffffffc010d35000) size=(0x1000)
+[    6.869552] Get Index(12-CONN_WT_SLP_CTL_REG_BASE) phy_addr(0x18005000) vir_addr=(0xffffffc010d37000) size=(0x1000)
+[    6.869556] Get Index(13-INST2_CONN_WT_SLP_CTL_REG_BASE) phy_addr(0x18085000) vir_addr=(0xffffffc010d39000) size=(0x1000)
+[    6.869560] Get Index(14-CONN_RF_SPI_MST_REG_BASE) phy_addr(0x18004000) vir_addr=(0xffffffc010d3b000) size=(0x1000)
+[    6.869565] Get Index(15-INST2_CONN_RF_SPI_MST_REG_BASE) phy_addr(0x18084000) vir_addr=(0xffffffc010d3d000) size=(0x1000)
+[    6.869569] Get Index(16-CONN_SEMAPHORE_BASE) phy_addr(0x18070000) vir_addr=(0xffffffc010dc0000) size=(0x10000)
+[    6.869573] Get Index(17-CONN_AFE_CTL_BASE) phy_addr(0x18003000) vir_addr=(0xffffffc010d3f000) size=(0x1000)
+[    6.869578] Get Index(18-CONN_AFE_CTL_2ND_BASE) phy_addr(0x18083000) vir_addr=(0xffffffc010d41000) size=(0x1000)
+[    6.869584] Get Index(19-WF_TOP_SLPPROT_ON_BASE) phy_addr(0x184c0000) vir_addr=(0xffffffc010de0000) size=(0x10000)
+[    6.869588] Get Index(20-WF_TOP_CFG_BASE) phy_addr(0x184b0000) vir_addr=(0xffffffc010d86000) size=(0x1000)
+[    6.869592] Get Index(21-WF_MCU_CONFIG_LS_BASE) phy_addr(0x184f0000) vir_addr=(0xffffffc010d88000) size=(0x1000)
+[    6.869596] Get Index(22-WF_MCU_BUS_CR_BASE) phy_addr(0x18400000) vir_addr=(0xffffffc010d8a000) size=(0x1000)
+[    6.869603] Get Index(23-WF_MCUSYS_INFRA_BUS_FULL_U_DEBUG_CTRL_AO_BASE) phy_addr(0x18500000) vir_addr=(0xffffffc010d8c000) size=(0x1000)
+[    6.869609] Get Index(24-WF_TOP_CFG_ON_BASE) phy_addr(0x184c0000) vir_addr=(0xffffffc011010000) size=(0x10000)
+[    6.869620] [emi_mng_init] gConEmiPhyBase = [0x47c80000] size = [0x100000] fw size = [0x100000] ops=[(____ptrval____)]
+[    6.927247] mediatek_soc_hnat 15100000.hnat: wan = eth1
+[    6.927254] mediatek_soc_hnat 15100000.hnat: lan = eth0
+[    6.927258] mediatek_soc_hnat 15100000.hnat: ppd = eth0
+[    7.373309] mtk_soc_eth 15100000.ethernet eth0: configuring for fixed/2500base-x link mode
+[    7.373374] mtk_soc_eth 15100000.ethernet eth0: Link is Up - 2.5Gbps/Full - flow control rx/tx
+[    8.875623] mt753x gsw@0: Port 2 Link is Up - 1Gbps/Full
+[   15.816764] mtk_soc_eth 15100000.ethernet eth0: Link is Down
+[   15.898347] mtk_soc_eth 15100000.ethernet eth0: configuring for fixed/2500base-x link mode
+[   15.898771] mtk_soc_eth 15100000.ethernet eth0: Link is Up - 2.5Gbps/Full - flow control rx/tx
+[   15.899245] br-lan: port 1(eth0) entered blocking state
+[   15.899253] br-lan: port 1(eth0) entered disabled state
+[   15.899422] device eth0 entered promiscuous mode
+[   15.905624] br-lan: port 1(eth0) entered blocking state
+[   15.905634] br-lan: port 1(eth0) entered forwarding state
+[   16.272386] client_hif_specific_get(): hw->base_phy_addr 0x18000000!!
+[   16.282253] wdma_init(): wdma(0) base_addr=0xffffffc01169d800, base_phy_addr=0x15104800
+[   16.357274] wo_exception_init(0): exp log= 0x00000000b5668d23, phy_addr= 0x0000000055d10000 size= 32768
+[   16.436643] 7981@C12L1,RTMPWirelessModeCfg() 607: Init: BSS0 PhyMode=78
+[   16.436653] 7981@C12L1,RTMPWirelessModeCfg() 607: Init: BSS1 PhyMode=177
+[   19.655295] 7981@C00L3,BuildChannelList() 537: BandIdx = 0, PhyMode = 78, ChListNum = 11:
+[   19.655457] 7981@C23L3,operate_loader_phy() 360: oper_cfg: prim_ch(0), ht_bw(0), extcha(1), vht_bw(0), cen_ch_2(0), PhyMode=78!
+[   19.655459] phy_freq_adjust : no prim_ch value for adjust!
+[   19.655464] 7981@C23L1,operate_loader_phy() 364: phy_freq_adjust failed!WiFi@C00L2,dump_ht_cap() 29: Caller: wlan_operate_init+0xa4/0x148 [mt_wifi]
+[   22.261658] 7981@C23L3,operate_loader_phy() 360: oper_cfg: prim_ch(7), ht_bw(0), extcha(1), vht_bw(0), cen_ch_2(0), PhyMode=78!
+[   22.261666] 7981@C23L3,operate_loader_phy() 374: oper_dev after adjust: bw(0), prim_ch(7), cen_ch_1(7), cen_ch_2(0),ext_cha(0)!
+[   22.261673] 7981@C23L3,operate_loader_phy() 393: oper_dev after decision: bw(0), prim_ch(7), cen_ch_1(7), cen_ch_2(0)!
+[   22.398690] 7981@C23L3,operate_loader_phy() 360: oper_cfg: prim_ch(7), ht_bw(0), extcha(1), vht_bw(0), cen_ch_2(0), PhyMode=78!
+[   22.398698] 7981@C23L3,operate_loader_phy() 374: oper_dev after adjust: bw(0), prim_ch(7), cen_ch_1(7), cen_ch_2(0),ext_cha(0)!
+[   22.398704] 7981@C23L3,operate_loader_phy() 393: oper_dev after decision: bw(0), prim_ch(7), cen_ch_1(7), cen_ch_2(0)!
+[   22.620345] 7981@C00L3,BuildChannelList() 537: BandIdx = 1, PhyMode = 177, ChListNum = 13:
+[   22.620442] 7981@C23L3,operate_loader_phy() 360: oper_cfg: prim_ch(0), ht_bw(1), extcha(1), vht_bw(2), cen_ch_2(0), PhyMode=177!
+[   22.620445] phy_freq_adjust : no prim_ch value for adjust!
+[   22.620449] 7981@C23L1,operate_loader_phy() 364: phy_freq_adjust failed!WiFi@C00L2,dump_ht_cap() 29: Caller: wlan_operate_init+0xa4/0x148 [mt_wifi]
+[   24.737638] 7981@C23L3,operate_loader_phy() 360: oper_cfg: prim_ch(56), ht_bw(1), extcha(1), vht_bw(2), cen_ch_2(0), PhyMode=177!
+[   24.737647] 7981@C23L3,operate_loader_phy() 374: oper_dev after adjust: bw(3), prim_ch(56), cen_ch_1(50), cen_ch_2(0),ext_cha(3)!
+[   24.737654] 7981@C23L3,operate_loader_phy() 393: oper_dev after decision: bw(3), prim_ch(56), cen_ch_1(50), cen_ch_2(0)!
+
+===== AT ATI =====
+Quectel
+AG551QCN
+Revision: AG551QCNAAR03A01M4G_DDC
+OK
+
+===== AT AT+CGMI =====
+Quectel
+OK
+
+===== AT AT+CGMM =====
+AG551QCN
+OK
+
+===== AT AT+CGMR =====
+AG551QCNAAR03A01M4G_DDC
+OK
+
+===== AT AT+CGSN =====
+865146089852822
+OK
+
+===== AT AT+CPIN? =====
++CPIN: READY
+OK
+
+===== AT AT+CCID =====
++CCID: 
+OK
+
+===== AT AT+QUIMSLOT? =====
++QUIMSLOT: 1
+OK
+
+===== AT AT+QSIMSTAT? =====
++QSIMSTAT: 0,1
+OK
+
+===== AT AT+COPS? =====
++COPS: 0,1,"????",11
+OK
+
+===== AT AT+CEREG? =====
++CEREG: 2,1,"006B","6B0346408",11
+OK
+
+===== AT AT+QNWINFO =====
++QNWINFO: "FDD NR5G-SA","46001","NR5G-SA BAND 1",427210
+OK
+
+===== AT AT+QCSQ =====
++QCSQ: "NR5G-SA",-86,22,-13
+OK
+
+===== AT AT+CGATT? =====
++CGATT: 1
+OK
+
+===== AT AT+CGACT? =====
++CGACT: 1,1
++CGACT: 2,0
++CGACT: 3,0
++CGACT: 38,0
++CGACT: 39,0
++CGACT: 4,0
++CGACT: 5,0
+OK
+
+===== AT AT+CGDCONT? =====
++CGDCONT: 1,"IP","cmnet","0.0.0.0",0,0,0,0,,,,,,,,,"",,,,0
++CGDCONT: 2,"IPV4V6","3GWAP","0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",0,0,0,0,,,,,,,,,"",,,,0
++CGDCONT: 3,"IPV4V6","WONET","0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",0,0,0,0,,,,,,,,,"",,,,0
++CGDCONT: 38,"IPV6","v2x_ip","0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",0,0,0,0,,,,,,,,,"",,,,0
++CGDCONT: 39,"IPV6","v2x_non_ip","0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",0,0,0,0,,,,,,,,,"",,,,0
++CGDCONT: 4,"IPV4V6","IMS","0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",0,0,0,0,,,,,,,,,"",,,,0
++CGDCONT: 5,"IPV4V6","SOS","0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",0,0,0,1,,,,,,,,,"",,,,0
+OK
+
+===== AT AT+CPADDR? =====
+ERROR
+
+===== GPIO export dirs =====
+--- /sys/class/gpio/gpiochip455
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 /sys/class/gpio/gpiochip455 -> ../../devices/platform/11d00000.pinctrl/gpio/gpiochip455
+--- /sys/class/gpio/modem_power
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 /sys/class/gpio/modem_power -> ../../devices/platform/11d00000.pinctrl/gpiochip0/gpio/modem_power
+--- /sys/class/gpio/modem_power_3_8V
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 /sys/class/gpio/modem_power_3_8V -> ../../devices/platform/11d00000.pinctrl/gpiochip0/gpio/modem_power_3_8V
+--- /sys/class/gpio/sim_select
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 /sys/class/gpio/sim_select -> ../../devices/platform/11d00000.pinctrl/gpiochip0/gpio/sim_select
+--- /sys/class/gpio/pwm_power
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 /sys/class/gpio/pwm_power -> ../../devices/platform/11d00000.pinctrl/gpiochip0/gpio/pwm_power
+
+===== GPIO usage grep =====
+/usr/sbin/yr-led:3630:echo 0 > /sys/kernel/gpio_led_marquee/marquee_enable
+/usr/sbin/yr-modem:29521:/sys/class/gpio/sim_select/value
+/usr/sbin/yr-modem:29807:echo 1 > /sys/class/gpio/pwm_power/value
+/usr/sbin/yr-modem:29815:echo 0 > /sys/class/gpio/pwm_power/value
+/usr/sbin/yr-modem:34280:echo 0 > /sys/class/gpio/modem_power_3_8V/value
+/usr/sbin/yr-modem:34281:echo 1 > /sys/class/gpio/modem_power_3_8V/value
+/etc/init.d/gpio_switch:9:load_gpio_switch()
+/etc/init.d/gpio_switch:12:	local gpio_pin
+/etc/init.d/gpio_switch:15:	config_get gpio_pin "$1" gpio_pin
+/etc/init.d/gpio_switch:19:	[ -z "$gpio_pin" ] && {
+/etc/init.d/gpio_switch:20:		echo >&2 "Skipping gpio_switch '$name' due to missing gpio_pin"
+/etc/init.d/gpio_switch:24:	local gpio_path
+/etc/init.d/gpio_switch:25:	if [ -n "$(echo "$gpio_pin" | grep -E "^[0-9]+$")" ]; then
+/etc/init.d/gpio_switch:26:		gpio_path="/sys/class/gpio/gpio${gpio_pin}"
+/etc/init.d/gpio_switch:29:		[ -d "$gpio_path" ] || {
+/etc/init.d/gpio_switch:30:			echo "$gpio_pin" >/sys/class/gpio/export
+/etc/init.d/gpio_switch:32:			[ -d "$gpio_path" ] || sleep 1
+/etc/init.d/gpio_switch:37:		if [ -e "${gpio_path}/direction" ]; then
+/etc/init.d/gpio_switch:40:				>"$gpio_path/direction"
+/etc/init.d/gpio_switch:43:				>"$gpio_path/value"
+/etc/init.d/gpio_switch:46:		gpio_path="/sys/class/gpio/${gpio_pin}"
+/etc/init.d/gpio_switch:48:		[ -d "$gpio_path" ] && {
+/etc/init.d/gpio_switch:50:				>"$gpio_path/value"
+/etc/init.d/gpio_switch:62:	[ -e /sys/class/gpio/ ] && {
+/etc/init.d/gpio_switch:64:		config_foreach load_gpio_switch gpio_switch
+/etc/init.d/led:31:	config_get gpio $1 gpio "0"
+/etc/init.d/led:102:		"gpio")
+/etc/init.d/led:103:			echo $gpio > /sys/class/leds/${sysfs}/gpio
+/usr/bin/qlog:26742:gpio2
+/usr/bin/qlog:26760:gpio1
+
+===== SIM switch passwd file =====
+-rw-rw-rw-    1 root     root             9 May 21 16:05 /tmp/switch_sim_passwd
+b7a52b77
+---
+/www/php/index.php:145:            $esim_password = trim(shell_exec('cat /tmp/switch_sim_passwd 2>/dev/null'));
+/www/php/index.php:155:            $esim_password = trim(shell_exec('cat /tmp/switch_sim_passwd 2>/dev/null'));
+/usr/sbin/yr-bus:14143:/tmp/switch_sim_done_flag
+/usr/sbin/yr-modem:28773:/tmp/switch_sim_done_flag
+/usr/sbin/yr-modem:29020:modem_switch_sim
+/usr/sbin/yr-modem:29036:modem_auto_switch_sim
+/usr/sbin/yr-modem:29606:/tmp/switch_sim_passwd
+/usr/sbin/yr-modem:29854:[sim slot is %d] start auto_switch_sim ...
+/usr/sbin/yr-modem:29866:auto_switch_sim end
+
+===== DMESG sim/slot/power =====
+[    0.000000] Linux version 5.4.246 (jenkins@wubantu-PowerEdge-R750xs) (gcc version 8.4.0 (OpenWrt GCC 8.4.0 r0-86351b4f)) #0 SMP Wed May 20 06:06:54 2026
+[    0.000000] Kernel command line: loglevel=1 slot=0 uboot_ver=004 yrhw.id=1
+[    0.025612] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.083449] [mtk_hw_init] reset_lock:0, force:0
+[    0.083481] [mtk_hw_init] execute fe cold reset
+[    0.112512] usbserial: USB Serial support registered for GSM modem (1-port)
+[    5.965215] UBI: bootargs slot is 0
+[    6.914834] conninfra@(opfunc_power_on_internal:241) [Conninfra Pwr On] BT=[0] FM=[0] GPS=[0] WF=[0] CONNINFRA=[1]
+[    6.917808] usbcore: registered new interface driver qmi_wwan_m
+[    6.918714] usbcore: registered new interface driver qmi_wwan_q
+[    6.953198] wed_get_slot_map(): assign slot_id:0 for entry: 0!
+[    6.953216] wed_get_slot_map(): assign slot_id:1 for entry: 1!
+[    9.521846] Simple TC action Loaded
+[   10.502652] conninfra@(opfunc_power_on_internal:241) [Conninfra Pwr On] BT=[0] FM=[0] GPS=[0] WF=[1] CONNINFRA=[1]
+[   10.511018] WiFi@C12L2,match_index_by_chipname() 763: Not find slot id, back to old rule.
+[   10.554963] usbserial: USB Serial support registered for Qualcomm USB modem
+[   16.272373] client_get_axi_slot_id(): wrong BUS_TYPE
+[   16.272382] warp_entry_acquire(): bus slot:0, hook to WARP, entry id=0, entry: 00000000bdde1811
+[   16.958814] option 2-1:1.0: GSM modem (1-port) converter detected
+[   16.958933] usb 2-1: GSM modem (1-port) converter now attached to ttyUSB0
+[   16.960227] qmi_wwan_q 2-1:1.2: cdc-wdm0: USB WDM device
+[   16.960441] qmi_wwan_q 2-1:1.2: Quectel 5G Module work on RawIP mode
+[   16.960664] qmi_wwan_q 2-1:1.2: rx_urb_size = 16384
+[   19.495251] ch_switch_monitor_cfg_reset:: enter
+[   19.495255] ch_switch_monitor_cfg_reset:: enter
+[   22.490256] 7981@C03L3,MtCmdTxPwrShowInfo() 13937: ucTxPowerInfoCatg: 2, BandIdx: 0 
+[   22.491210] qmi_wwan_q 2-1:1.2 wwan0: register 'qmi_wwan_q' at usb-11200000.xhci-1, RMNET/USB device, 9a:20:ee:4f:65:76
+[   22.491845] option 2-1:1.6: GSM modem (1-port) converter detected
+[   22.491992] usb 2-1: GSM modem (1-port) converter now attached to ttyUSB1
+[   22.492208] option 2-1:1.7: GSM modem (1-port) converter detected
+[   22.492337] usb 2-1: GSM modem (1-port) converter now attached to ttyUSB2
+[   22.493573] [mtf_txpower_all_rate_info] band_idx:0 pwr:48 ChBand:2G ePAGain:0
+[   22.495080] option 2-1:1.14: GSM modem (1-port) converter detected
+[   25.259661] 7981@C03L3,MtCmdTxPwrShowInfo() 13937: ucTxPowerInfoCatg: 2, BandIdx: 1 
+[   25.262945] [mtf_txpower_all_rate_info] band_idx:1 pwr:45 ChBand:5G ePAGain:0
+
+===== PROCESSES =====
+3584 root      1428 S    /usr/sbin/odhcpd
+ 8988 root      1172 S    /usr/sbin/quectel_CM -s cmnet -4 -n 1 -f /tmp/yr_cm_
+24274 root      3760 S    /usr/sbin/yr-monitor /usr/sbin/yr-monitor-menu.sh
+24278 root      3904 S    /usr/sbin/yr-led
+24774 root      4052 S    /usr/sbin/yr-at-agent
+24781 root      4340 S    /usr/sbin/yr-misc
+24799 root      4116 S    /usr/sbin/yr-wifi
+24824 root      5568 S    /usr/sbin/yr-bus
+25066 root      4428 S    /usr/sbin/yr-modem
+
+===== LISTEN SOCKETS =====
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
+tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN      4162/lighttpd
+tcp        0      0 0.0.0.0:8080            0.0.0.0:*               LISTEN      3371/lighttpd
+tcp        0      0 127.0.0.1:53            0.0.0.0:*               LISTEN      4194/dnsmasq
+tcp        0      0 192.168.5.1:53          0.0.0.0:*               LISTEN      4194/dnsmasq
+tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      8155/dropbear
+tcp        0      0 127.0.0.1:5037          0.0.0.0:*               LISTEN      31083/adb
+tcp        0      0 dd53:bd6c:b36::1:53     :::*                    LISTEN      4194/dnsmasq
+tcp        0      0 fe80::209:80ff:fe00:22a0:53 :::*                    LISTEN      4194/dnsmasq
+tcp        0      0 ::1:53                  :::*                    LISTEN      4194/dnsmasq
+tcp        0      0 :::22                   :::*                    LISTEN      8155/dropbear
+udp        0      0 127.0.0.1:53            0.0.0.0:*                           4194/dnsmasq
+udp        0      0 192.168.5.1:53          0.0.0.0:*                           4194/dnsmasq
+udp        0      0 0.0.0.0:67              0.0.0.0:*                           4194/dnsmasq
+udp        0      0 dd53:bd6c:b36::1:53     :::*                                4194/dnsmasq
+udp        0      0 fe80::209:80ff:fe00:22a0:53 :::*                                4194/dnsmasq
+udp        0      0 ::1:53                  :::*                                4194/dnsmasq
+udp        0      0 :::547                  :::*                                3584/odhcpd
+---
+ls: /tmp/*.socket: No such file or directory
+srwxr-xr-x    1 root     root             0 May 21 16:04 /tmp/monitor_socket
+srwxr-xr-x    1 root     root             0 May 21 15:46 /tmp/php-fastcgi.socket-0
+srwxr-xr-x    1 root     root             0 May 21 15:46 /tmp/php-fastcgi.socket-1
+srwxr-xr-x    1 root     root             0 May 21 15:46 /tmp/php-fastcgi.socket-2
+srwxr-xr-x    1 root     root             0 May 21 15:46 /tmp/php-fastcgi.socket-3
+srwxrwxrwx    1 root     root             0 May 21 16:05 /tmp/yr_at_agent_socket
+srwxrwxrwx    1 root     root             0 May 21 16:05 /tmp/yr_bus_socket
+srwxrwxrwx    1 root     root             0 May 21 16:05 /tmp/yr_misc_socket
+srwxrwxrwx    1 root     root             0 May 21 16:05 /tmp/yr_modem_socket
+srwxrwxrwx    1 root     root             0 May 21 16:05 /tmp/yr_nds_socket
+srwxrwxrwx    1 root     root             0 May 21 16:05 /tmp/yr_wifi_socket

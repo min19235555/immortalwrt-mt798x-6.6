@@ -1,0 +1,123 @@
+================================================================================
+ X55 实机 GPIO 作用 / 模组上电 / SIM 切换 / 网口 全量确认
+ Device: 192.168.5.1  Collected: 2026-12-02
+ Raw probe: E:/5GCPE/夏新X55/device_probe_20261202.txt
+================================================================================
+
+[0] HARDWARE / SOFTWARE ID
+    Board model   : CP200  (/etc/model), firmware 20260521154450
+    SoC           : MediaTek MT7981 (aarch64, 3x Cortex-A53)
+    Kernel        : 5.4.246  (OpenWrt 21.02-SNAPSHOT r0-86351b4f)
+    Ethernet      : MT7981 built-in GMAC + MT7531AE 5-port switch (gsw@0)
+    WiFi          : MediaTek MT7981 2.4G + 5G (ra0 / rax0, conninfra)
+    Cellular      : Quectel AG551QCN (5G NR SA/NSA)
+      ATI         : Quectel / AG551QCN / AG551QCNAAR03A01M4G_DDC
+      IMEI        : 865146089852822
+      ICCID       : (China Unicom 898601)
+      Network     : NR5G-SA BAND 1, PLMN 46001 (China Unicom), EARFCN 427210
+      Signal      : RSRP -86 dBm, SNR 22, RSRQ -13
+      SIM slot    : AT+QUIMSLOT? = 1 ; AT+QSIMSTAT? = 0,1 (SIM present/ready)
+      USB         : VID 2c7c PID 0455 (Quectel), USB2 xHCI SuperSpeed 5Gbps,
+                    bus 2-1 at 11200000.xhci, bMaxPower 896mA
+                    iface 1.2 = QMI/RawIP data (cdc-wdm0, wwan0)
+                    iface 1.0/1.6/1.7/1.14 = ttyUSB0/1/2/...
+                    AT channel = /dev/ttyUSB2 -> /tmp/yr_at_agent_socket
+
+[1] GPIO CONTROLLER & MAPPING
+    /pinctrl@11d00000 = mediatek,mt7981-pinctrl, 56 GPIOs
+    gpiochip455 (label pinctrl_moore), sysfs GPIO = DTS pin + 455
+
+[2] GPIO ROLES (from DTB + runtime sysfs + reverse-engineered yr-modem strings)
+    pin  sysfs  name                role (confirmed)
+    ---  -----  ------------------  ------------------------------------------
+     0    455   wps                 WPS button (input, IRQ)
+     1    456   reset               Reset button (input, IRQ, ACTIVE LOW)
+     4    459   5g_green            5G LED
+     5    460   4g_green            4G LED
+     6    461   5g_red              5G LED (red)
+     7    462   4g_red              4G LED (red)
+     8    463   int_green           Internet LED (DTS name: net_green)
+     9    464   modem_power         ** modem main power enable (active high) **
+    10    465   wan_green           WAN LED (DTS name: power_blue)
+    12    467   wan_red             WAN LED (DTS name: power_red)
+    13    468   int_red             Internet LED red (DTS name: net_red)
+    15    470   pwm_power           ** SIM card power / PWM rail, active high **
+    24    479   modem_power_3_8V    ** modem 3.8V power rail (active high) **
+    25    480   sim_select          ** hardware SIM slot select (0/1) **
+    34    489   wifi_24g_blue       2.4G WiFi LED
+    35    490   wifi_5g_blue        5G WiFi LED
+    39    494   mt753x-reset        MT7531 switch reset (gsw@0 reset-gpios)
+    (others 2-3, 11, 14, 16-23, 26-33, 36-38, 40-56 are UNCLAIMED)
+
+[3] MODEM POWER-ON SEQUENCE (reverse engineered from /usr/sbin/yr-modem)
+    Step 0  boot: kernel powers CONNINFRA/WiFi; modem powered by GPIO rails.
+    Step 1  yr-modem::quectel_module_cfg_preinit:
+              AT+QINDCFG="all",0,1
+              AT+QENABLESECB="getstate" ... "wsecelf" (secure boot check)
+              echo 0 > /sys/class/gpio/modem_power_3_8V/value   (rail OFF)
+              echo 1 > /sys/class/gpio/modem_power_3_8V/value   (rail ON)  <-- power cycle
+    Step 2  start /usr/sbin/quectel_CM -s cmnet -4 -n 1 -f /tmp/yr_cm_log.txt &
+    Step 3  USB enumerate (dmesg ~16.9s): option 2-1:1.0 -> ttyUSB0,
+              qmi_wwan_q 2-1:1.2 -> cdc-wdm0 + RawIP mode,
+              2-1:1.6/1.7/1.14 -> ttyUSB1/2/3
+    Step 4  wwan0 registered (~22.5s): "Quectel 5G Module work on RawIP mode",
+              rx_urb_size 16384, MAC 9a:20:ee:4f:65:76
+    Step 5  quectel_dial_up: AT+CGPADDR=1 -> ip link set wwan0_1 mtu 1500
+    Step 6  quectel_pdp_set (APN cmnet, Protocol/Protocol=2 for V4V6)
+    Notes:
+      - main power: /sys/class/gpio/modem_power (pin9) currently = 1
+      - 3.8V rail: /sys/class/gpio/modem_power_3_8V (pin24) currently = 1
+      - pwm_power (pin15) toggled 1 then 0 during SIM switch (see below).
+
+[4] SIM SWITCH SEQUENCE (yr-modem::modem_switch_sim / auto_switch_sim)
+    1. password gate: /tmp/switch_sim_passwd (md5-derived token, currently b7a52b77)
+    2. read current slot: AT+QUIMSLOT?  (Quectel in-modem slot select)
+       - DTB GPIO sim_select (pin25) is the *hardware* slot mux; writes via
+         "echo %d > /sys/class/gpio/sim_select/value"
+    3. on switch:
+         echo 1 > /sys/class/gpio/pwm_power/value     (SIM power cycle high)
+         echo 0 > /sys/class/gpio/pwm_power/value     (SIM power cycle low)  <-- reset SIM rail
+         echo %d > %s (sim_select value)               (swap physical SIM)
+         AT+QUIMSLOT=1 or =2                          (tell modem which slot)
+         AT+CFUN=0 / AT+CFUN=1,1                      (airplane/reset on weak signal)
+         killall -SIGUSR1 ndsd                        (restart data daemon)
+    4. completion flag: /tmp/switch_sim_done_flag ; state in /tmp/sim_switch.card
+    5. reload band-lock config per new slot: /tmp/modem.iccid1/2
+    6. auto switch (enable_auto_switch=1): if reg_state LIMSRV / weak RSSI,
+       attemp CFUN=0/1 then switch to other slot ("Switching from SIM card %d to %d")
+    Current: main_sim=1, usim_is_enable=1, enable_auto_switch=1, slot 1 active,
+             ICCID slot1 = China Unicom 89860126801079810108.
+
+[5] NETWORK PORTS / DATA PATH
+    LAN side:
+      eth0      00:09:80:00:22:a0  UP  2.5Gbps fixed, mtk_soc_eth @15100000
+      br-lan    bridge: eth0 + ra0 + rax0 + apcli0 + apclix0, IP 192.168.5.1/24
+      MT7531AE switch (gsw@0): ports 0-4 GE PHY, VLAN1 = llllw (4 LAN + 1 WAN)
+      hnat: wan = eth1, lan = eth0, ppd = eth0
+      eth1      0e:47:e1:30:af:e4  DOWN  (configured as WAN DHCP but unused)
+    WAN / cellular side:
+      wwan0     qmi_wwan_q USB data iface (2-1:1.2), RawIP, NOARP
+      wwan0_1   dependent wwan iface, IP 10.133.82.22/32
+      default route: via 10.133.82.22 dev wwan0_1 (static)
+      ** Internet goes over 5G USB QMI, NOT over eth1/WAN port. **
+    WiFi: ra0 (2.4G, MAC ...a4), rax0 (5G, MAC ...aa)
+    Listening: lighttpd :80 + :8080, dropbear :22, adb :5037,
+      dnsmasq :53/:67, odhcpd :547; unix sockets for yr-* modules.
+
+[6] LINK FLAPPING ROOT CAUSE (observed in dmesg)
+    wwan0 link_state repeatedly toggles 1->0->1 (e.g. t=1028,1047,1051,1092,
+    1102,1150,1211,1317,1328,1337,1414,1555,1634,1641,1653s) with matching
+    extif_put_dev/extif_set_dev. This is yr-modem dial-up / redial cycle,
+    consistent with "Drops DHCP after a while" symptom seen earlier.
+    yr-modem strings confirm: "Dial status check failed 10 times, redialing..."
+    and periodic "ip -6 addr flush dev %s" on redial.
+
+[7] PRACTICAL GPIO COMMANDS (verified paths, use with care)
+    cat /sys/class/gpio/modem_power/value          # modem main power
+    cat /sys/class/gpio/modem_power_3_8V/value     # 3.8V rail
+    cat /sys/class/gpio/sim_select/value           # SIM slot (0/1)
+    cat /sys/class/gpio/pwm_power/value            # SIM power rail
+    echo 0 > /sys/class/gpio/modem_power_3_8V/value; echo 1 > ...  # power cycle modem
+    echo 1 > /sys/class/gpio/pwm_power/value; echo 0 > ...        # reset SIM rail
+    (no direction file: these are gpio-export lines already configured as output)
+================================================================================

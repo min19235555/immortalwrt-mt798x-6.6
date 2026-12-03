@@ -1,0 +1,77 @@
+================================================================================
+ X55 (CP200 / MT7981) 分区表基础信息确认
+ Device: 192.168.5.1   Verified: 2026-12-02
+ Raw: partition_probe_20261202.txt / partition_probe_20261202.txt (part_probe2/3)
+ Backup: E:/5GCPE/夏新X55/mtd*.bin (12 partitions, 247.5MB)
+================================================================================
+
+[1] NAND FLASH GEOMETRY
+    Controller :MT7981 NAND, mtdids=nmbm0=nmbm0
+    Erase size:0x20000 (128 KiB)
+    Write size:2048 B, OOB 128 B
+    Total     :0x10000000 = 256 MiB (mtd0 128MiB NOR-like "spi0.0" + 128MiB NAND)
+    Bad blocks:0 on every partition (ubi0-4 also report 0 bad PEBs)
+    boot slot :slot=0 (dual_boot.current_slot=0), uboot_ver=004
+    fw_env    :baudrate=115200, bootdelay=2, ethaddr=aa:06:10:61:52:67,
+                ipaddr=192.168.1.1, serverip=192.168.1.2
+    mtdparts  :nmbm0:1024k(bl2),512k(u-boot-env),2048k(factory),2048k(fip),
+                42m(ubi),42m(ubi_bak),6m(rawdata),6m(config),6m(config_bak),
+                6m(rundata),6m(overlay)
+
+[2] MTD PARTITION TABLE (live /proc/mtd == backup proc_mtd.txt, ZERO drift)
+    mtd0  08000000  128.0 MiB  spi0.0      full-chip container (NMBM)
+    mtd1  00100000    1.0 MiB  BL2         boot loader stage 2
+    mtd2  00080000  512.0 KiB  u-boot-env  U-Boot env (fw_env.config -> /dev/mtd2)
+    mtd3  00200000    2.0 MiB  Factory     factory calibration/NVRAM
+    mtd4  00200000    2.0 MiB  FIP         ARM Trusted Firmware / FIP
+    mtd5  02a00000   42.0 MiB  ubi         ACTIVE system (UBI: kernel/rootfs/rootfs_data)
+    mtd6  02a00000   42.0 MiB  ubi_bak     backup system (dual-boot B slot)
+    mtd7  00600000    6.0 MiB  rawdata     UBI -> /mnt/raw_data
+    mtd8  00600000    6.0 MiB  config      UBI -> /mnt/data       (persistent)
+    mtd9  00600000    6.0 MiB  config_bak  UBI -> /mnt/data_bak   (persistent)
+    mtd10 00600000    6.0 MiB  rundata     UBI -> /mnt/run_data
+    mtd11 00600000    6.0 MiB  overlay     (unused by current boot, see [4])
+    Total ~247.5 MiB of 256 MiB.
+
+[3] UBI DEVICES (mtd_num from /sys/class/ubi/ubiN/mtd_num)
+    ubi0  <- mtd5 (ubi)         LEB 124 KiB, 336 LEB, 40.6 MiB
+       ubi0_0  kernel        3.3 MiB  (FIT image: kernel + DTB, extracted)
+       ubi0_1  rootfs       12.8 MiB  (squashfs, ro, mounted /rom)
+       ubi0_2  rootfs_data  21.6 MiB  (NOT mounted - see [4])
+    ubi1  <- mtd8 (config)     LEB 124 KiB, 48 LEB, 5.8 MiB -> /mnt/data
+    ubi2  <- mtd9 (config_bak)                            -> /mnt/data_bak
+    ubi3  <- mtd10 (rundata)                              -> /mnt/run_data
+    ubi4  <- mtd7 (rawdata)                               -> /mnt/raw_data
+    All volumes State=OK, erase counters low (max 1 on ubi0; 23/12/85/... on data).
+
+[4] ROOT OVERLAY - KEY FINDING (why /etc changes do not persist)
+    /rom        : /dev/root (squashfs ro) from ubi0_1
+    /           : overlayfs lowerdir=/, upperdir=/tmp/root/upper, workdir=/tmp/root/work
+    /tmp/root   : tmpfs (RAM!)   -> /etc, /www changes vanish on reboot
+    ubi0_2 rootfs_data (21.6 MiB) is NOT used as the overlay upperdir.
+    => persistent config must go to /mnt/data (ubi1) or /mnt/data_bak (ubi2),
+       and be re-applied by an include/hook at boot. This confirms the earlier
+       patch-kit design (fw3 include self-bootstrap).
+
+[5] MOUNTS & CAPACITY
+    /dev/root    squashfs   12.8M used 100% /rom
+    tmpfs       239.4M      15.0M used /tmp
+    overlayfs:/tmp/root      680K used /
+    /dev/ubi1_0 ubifs       1.1M total, 440K used (42%) /mnt/data
+    /dev/ubi2_0 ubifs       1.1M total, 412K used (39%) /mnt/data_bak
+    /dev/ubi3_0 ubifs       1.1M total, 160K used (15%) /mnt/run_data
+    /dev/ubi4_0 ubifs       1.1M total, 144K used (14%) /mnt/raw_data
+    (UBIFS reports 1.1M usable in a 6MiB PEB volume due to reserved blocks.)
+
+[6] PERSISTENT DATA INTEGRITY
+    cd /mnt/data && md5sum -c md5sum.txt     -> all OK (incl. patched config,
+       webbak/index.*.new, deploy_all.sh, deploy_boot.sh, web_restore.sh)
+    cd /mnt/data_bak && md5sum -c md5sum.txt -> all OK
+    (Earlier "FAILED" was only because md5sum -c ran from wrong cwd.)
+    /mnt/data holds: deploy_all.sh, deploy_boot.sh, web_restore.sh, firewall,
+       dhcp, network, dropbear, sshd_sh_override, yr_modem_conf, webbak/*.new etc.
+
+[7] BACKUP VERIFICATION
+    Local mtd0..mtd11 .bin match live /proc/mtd sizes exactly.
+    Static regions identical; mtd0 (NMBM container) differs only by normal churn.
+================================================================================
