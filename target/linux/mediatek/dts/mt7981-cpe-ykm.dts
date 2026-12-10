@@ -191,14 +191,14 @@
 
 			partition@60000 {
 				label = "fip";
-				reg = <0x60000 0x80000>;
+				reg = <0x60000 0x100000>;
 				read-only;
 			};
 
-			partition@e0000 {
+			partition@160000 {
 				compatible = "denx,fit";
 				label = "fit";
-				reg = <0xe0000 0x1f20000>;
+				reg = <0x160000 0x1ea0000>;
 			};
 		};
 	};
