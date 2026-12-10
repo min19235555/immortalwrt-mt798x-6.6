@@ -807,7 +807,7 @@ define Device/cpe_ykm
   DEVICE_DTS_LOADADDR := 0x47000000
   DEVICE_PACKAGES := kmod-mt_wifi mtwifi-cfg luci-app-mtwifi-cfg kmod-usb3 \
 	qmodem qmodem_monitor luci-app-qmodem luci-app-qmodem-sms luci-app-qmodem-ttl
-  IMAGE_SIZE := 31872k
+  IMAGE_SIZE := 31360k
   IMAGES := sysupgrade.bin
   KERNEL := kernel-bin | lzma | \
 	fit lzma $$(KDIR)/image-$$(firstword $$(DEVICE_DTS)).dtb
