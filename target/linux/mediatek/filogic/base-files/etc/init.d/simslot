@@ -5,7 +5,7 @@ START=19
 start() {
 	[ "$(board_name)" = "cpe,ykm" ] || return 0
 
-	# GPIO7/GPIO11 (sysfs 463/467): both low selects the external SIM slot
+	# GPIO8/GPIO12 (sysfs 463/467): both low selects the external SIM slot
 	local gpio
 	for gpio in 463 467; do
 		[ -d "/sys/class/gpio/gpio$gpio" ] || echo "$gpio" > /sys/class/gpio/export 2>/dev/null
