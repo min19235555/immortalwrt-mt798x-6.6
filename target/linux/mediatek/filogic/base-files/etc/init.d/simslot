@@ -1,0 +1,15 @@
+#!/bin/sh /etc/rc.common
+
+START=19
+
+start() {
+	[ "$(board_name)" = "cpe,ykm" ] || return 0
+
+	# GPIO7/GPIO11 (sysfs 463/467): both low selects the external SIM slot
+	local gpio
+	for gpio in 463 467; do
+		[ -d "/sys/class/gpio/gpio$gpio" ] || echo "$gpio" > /sys/class/gpio/export 2>/dev/null
+		echo out > "/sys/class/gpio/gpio$gpio/direction" 2>/dev/null
+		echo 0 > "/sys/class/gpio/gpio$gpio/value" 2>/dev/null
+	done
+}
