@@ -57,6 +57,22 @@
 			gpios = <&pio 34 GPIO_ACTIVE_LOW>;
 		};
 	};
+
+	sim-slot {
+		compatible = "gpio-leds";
+
+		sim_slot_sel: sim-slot-sel {
+			label = "sim-slot-sel";
+			gpios = <&pio 8 GPIO_ACTIVE_HIGH>;
+			default-state = "off";
+		};
+
+		sim_slot_aux: sim-slot-aux {
+			label = "sim-slot-aux";
+			gpios = <&pio 12 GPIO_ACTIVE_HIGH>;
+			default-state = "off";
+		};
+	};
 };
 
 &eth {
@@ -236,13 +252,6 @@
 			drive-strength = <8>;
 			bias-pull-down = <103>;
 		};
-	};
-
-	sim_slot_hog: sim-slot-hog {
-		gpio-hog;
-		gpios = <8 GPIO_ACTIVE_HIGH>, <12 GPIO_ACTIVE_HIGH>;
-		line-name = "sim-slot";
-		output-low;
 	};
 };
 
