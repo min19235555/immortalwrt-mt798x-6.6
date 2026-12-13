@@ -237,6 +237,13 @@
 			bias-pull-down = <103>;
 		};
 	};
+
+	sim_slot_hog: sim-slot-hog {
+		gpio-hog;
+		gpios = <8 GPIO_ACTIVE_HIGH>, <12 GPIO_ACTIVE_HIGH>;
+		line-name = "sim-slot";
+		output-low;
+	};
 };
 
 &uart0 {
