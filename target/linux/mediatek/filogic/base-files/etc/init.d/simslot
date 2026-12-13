@@ -2,12 +2,27 @@
 
 START=19
 
+# GPIO8/GPIO12 (JTAG pins reused) select the SIM slot: both low -> external.
+SIM_PINS="8 12"
+
 start() {
 	[ "$(board_name)" = "cpe,ykm" ] || return 0
 
-	# GPIO8/GPIO12 (sysfs 463/467): both low selects the external SIM slot
-	local gpio
-	for gpio in 463 467; do
+	# The pinctrl gpiochip base is not fixed (455 on the vendor kernel,
+	# 512 here), so resolve the global numbers from the chip instead.
+	local chip base pin gpio
+	for chip in /sys/class/gpio/gpiochip*; do
+		case "$(cat "$chip/label" 2>/dev/null)" in
+		pinctrl?moore)
+			base=$(cat "$chip/base" 2>/dev/null)
+			break
+			;;
+		esac
+	done
+	[ -n "$base" ] || return 0
+
+	for pin in $SIM_PINS; do
+		gpio=$((base + pin))
 		[ -d "/sys/class/gpio/gpio$gpio" ] || echo "$gpio" > /sys/class/gpio/export 2>/dev/null
 		echo out > "/sys/class/gpio/gpio$gpio/direction" 2>/dev/null
 		echo 0 > "/sys/class/gpio/gpio$gpio/value" 2>/dev/null
